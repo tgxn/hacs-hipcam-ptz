@@ -1,0 +1,52 @@
+set_view:
+  fields:
+    config_entry_id: &entry
+      required: false
+      selector:
+        config_entry:
+          integration: hipcam_ptz
+    view: &view
+      required: true
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 255
+          mode: box
+
+save_view:
+  fields:
+    config_entry_id: *entry
+    view: *view
+
+remove_view:
+  fields:
+    config_entry_id: *entry
+    view: *view
+
+move:
+  fields:
+    config_entry_id: *entry
+    direction:
+      required: true
+      example: left
+      selector:
+        select:
+          options: [left, right, up, down]
+    duration_ms:
+      required: false
+      example: 300
+      selector:
+        number:
+          min: 50
+          max: 10000
+          step: 50
+          unit_of_measurement: ms
+          mode: box
+    speed:
+      required: false
+      example: 45
+      selector:
+        number:
+          min: 1
+          max: 63

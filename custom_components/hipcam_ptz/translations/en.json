@@ -1,0 +1,82 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hipcam PTZ camera",
+        "description": "The camera's IP (optionally with :port) and its web UI login.",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Update camera connection",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the camera.",
+      "invalid_auth": "Invalid username or password."
+    },
+    "abort": {
+      "already_configured": "This camera is already configured.",
+      "reconfigure_successful": "Camera connection updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Camera options",
+        "data": {
+          "speed": "Movement speed",
+          "nudge_ms": "Nudge duration"
+        },
+        "data_description": {
+          "speed": "1 (slow) to 63 (fast).",
+          "nudge_ms": "How long the Nudge buttons move the camera."
+        }
+      }
+    }
+  },
+  "services": {
+    "set_view": {
+      "name": "Set view",
+      "description": "Move the camera to a saved view.",
+      "fields": {
+        "config_entry_id": { "name": "Camera", "description": "Optional if only one camera is set up." },
+        "view": { "name": "View", "description": "View number (same as the preset number in the camera web UI)." }
+      }
+    },
+    "save_view": {
+      "name": "Save view",
+      "description": "Save the camera's current position as a view number.",
+      "fields": {
+        "config_entry_id": { "name": "Camera", "description": "Optional if only one camera is set up." },
+        "view": { "name": "View", "description": "View number to overwrite." }
+      }
+    },
+    "remove_view": {
+      "name": "Remove view",
+      "description": "Delete a saved view on the camera.",
+      "fields": {
+        "config_entry_id": { "name": "Camera", "description": "Optional if only one camera is set up." },
+        "view": { "name": "View", "description": "View number to delete." }
+      }
+    },
+    "move": {
+      "name": "Move",
+      "description": "Move the camera in a direction for a short time, then stop.",
+      "fields": {
+        "config_entry_id": { "name": "Camera", "description": "Optional if only one camera is set up." },
+        "direction": { "name": "Direction", "description": "left, right, up or down." },
+        "duration_ms": { "name": "Duration", "description": "How long to move. Defaults to the nudge duration option." },
+        "speed": { "name": "Speed", "description": "1-63. Defaults to the speed option." }
+      }
+    }
+  }
+}
